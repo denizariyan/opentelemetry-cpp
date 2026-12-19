@@ -56,3 +56,7 @@ common:ubsan --linkopt -fsanitize=undefined
 common:ubsan --linkopt -fno-sanitize=vptr
 common:ubsan --cc_output_directory_tag=ubsan
 common:ubsan --test_env=UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1
+
+# TEMP: resolve opentelemetry-proto 1.12.0.bcr.1 from the BCR PR branch.
+common --registry=https://raw.githubusercontent.com/denizariyan/bazel-central-registry/opentelemetry-proto-1.12.0.bcr.1/
+common --registry=https://bcr.bazel.build/

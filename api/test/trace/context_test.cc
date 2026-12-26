@@ -67,6 +67,14 @@ TEST(TraceContextTest, GetSpan)
     EXPECT_TRUE(output_span->GetContext().IsValid());
     EXPECT_EQ(output_span.get(), input_span.get());
   }
+
+  {
+    context_api::Context context;
+    auto context_with_null_span = trace_api::SetSpan(context, nostd::shared_ptr<trace_api::Span>{});
+    auto span                   = trace_api::GetSpan(context_with_null_span);
+    ASSERT_TRUE(span != nullptr);
+    EXPECT_FALSE(span->GetContext().IsValid());
+  }
 }
 
 TEST(TraceContextTest, GetSpanContext)

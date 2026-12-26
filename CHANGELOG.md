@@ -15,6 +15,10 @@ Increment the:
 
 ## [Unreleased]
 
+* [API] `GetSpan()` and `Tracer::GetCurrentSpan()` return an invalid default
+  span instead of a null pointer when the context holds a null span
+  [#XXXX](https://github.com/open-telemetry/opentelemetry-cpp/pull/XXXX)
+
 * [SDK] Fix lost wakeup in `BatchLogRecordProcessor` when the queue is full
   [#4866](https://github.com/open-telemetry/opentelemetry-cpp/pull/4866)
 

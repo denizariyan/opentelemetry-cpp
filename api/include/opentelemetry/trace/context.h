@@ -12,13 +12,18 @@ OPENTELEMETRY_BEGIN_NAMESPACE
 namespace trace
 {
 
-// Get Span from explicit context
+// Get Span from explicit context. Returns an invalid default span if the context has no span, or if
+// the stored span is null.
 inline nostd::shared_ptr<Span> GetSpan(const context::Context &context) noexcept
 {
-  context::ContextValue span_value = context.GetValue(kSpanKey);
-  if (const nostd::shared_ptr<Span> *value = nostd::get_if<nostd::shared_ptr<Span>>(&span_value))
+  const context::ContextValue context_value = context.GetValue(kSpanKey);
+  if (const nostd::shared_ptr<Span> *maybe_span =
+          nostd::get_if<nostd::shared_ptr<Span>>(&context_value))
   {
-    return *value;
+    if (*maybe_span != nullptr)
+    {
+      return *maybe_span;
+    }
   }
   return nostd::shared_ptr<Span>(new DefaultSpan(SpanContext::GetInvalid()));
 }
